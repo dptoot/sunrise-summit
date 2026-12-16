@@ -240,6 +240,18 @@ export default function HouseGuidePage() {
               <div className="bg-white rounded-xl border border-sand p-6 md:p-8">
                 <div className={section.id === 'wifi' ? 'flex flex-col-reverse md:flex-row gap-6' : ''}>
                   <div className="flex-1">
+                    {section.videoId && (
+                      <div className="mb-8">
+                        {section.videoIntro && (
+                          <p className="text-navy font-semibold mb-3">{section.videoIntro}</p>
+                        )}
+                        <YouTubeEmbed
+                          videoId={section.videoId}
+                          title={`${section.title} instructions`}
+                        />
+                      </div>
+                    )}
+
                     <ul className="space-y-4">
                       {section.instructions.map((instruction, i) => {
                         const colonIndex = instruction.indexOf(':');
@@ -264,18 +276,6 @@ export default function HouseGuidePage() {
                         );
                       })}
                     </ul>
-
-                    {section.videoId && (
-                      <div className="mt-6">
-                        {section.videoIntro && (
-                          <p className="text-navy font-semibold mb-3">{section.videoIntro}</p>
-                        )}
-                        <YouTubeEmbed
-                          videoId={section.videoId}
-                          title={`${section.title} instructions`}
-                        />
-                      </div>
-                    )}
 
                     {section.groups && (
                       <div className="mt-8 space-y-8">
