@@ -21,6 +21,7 @@ interface GuideSection {
   tips?: string;
   videoId?: string;
   videoIntro?: string;
+  link?: { href: string; label: string; description: string };
   listStyle?: 'numbered' | 'bullets';
   groups?: { heading: string; intro?: string; steps: string[] }[];
 }
@@ -36,6 +37,18 @@ const guideSections: GuideSection[] = [
       'Speed: Suitable for streaming and video calls',
     ],
     tips: 'If you experience connectivity issues, try restarting your device or moving closer to the dining room area where the router is located. The network is case-sensitive.',
+  },
+  {
+    id: 'spa',
+    title: 'Hot Tub / Spa',
+    instructions: [],
+    videoId: 'AWQwkN7sxYE',
+    videoIntro: 'Watch the video below to learn how to use the spa.',
+    link: {
+      href: '/instructions/spa',
+      label: 'Full Hot Tub / Spa Instructions',
+      description: 'Jets and temperature controls, safety guidelines, recommended settings, and troubleshooting tips for the perfect soak',
+    },
   },
   {
     id: 'kitchen',
@@ -198,32 +211,6 @@ export default function HouseGuidePage() {
                 </a>
               ))}
             </div>
-
-            {/* Hot Tub / Spa Callout */}
-            <Link
-              href="/instructions/spa"
-              className="mt-8 flex items-center justify-between gap-4 bg-white border-2 border-coral/30 rounded-xl p-5 hover:border-coral hover:shadow-md transition-all group"
-            >
-              <div className="flex items-center gap-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-navy group-hover:text-coral transition-colors">Hot Tub / Spa</h3>
-                  <p className="text-mountain text-sm">Learn how to operate the jets and temperature controls, safety guidelines, recommended settings, and troubleshooting tips for the perfect soak</p>
-                </div>
-              </div>
-              <svg
-                className="w-5 h-5 text-coral flex-shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </Link>
           </div>
         </Section>
 
@@ -252,6 +239,7 @@ export default function HouseGuidePage() {
                       </div>
                     )}
 
+                    {section.instructions.length > 0 && (
                     <ul className="space-y-4">
                       {section.instructions.map((instruction, i) => {
                         const colonIndex = instruction.indexOf(':');
@@ -276,6 +264,32 @@ export default function HouseGuidePage() {
                         );
                       })}
                     </ul>
+                    )}
+
+                    {section.link && (
+                      <Link
+                        href={section.link.href}
+                        className="flex items-center justify-between gap-4 bg-white border-2 border-coral/30 rounded-xl p-5 hover:border-coral hover:shadow-md transition-all group"
+                      >
+                        <div>
+                          <h3 className="text-lg font-semibold text-navy group-hover:text-coral transition-colors">{section.link.label}</h3>
+                          <p className="text-mountain text-sm">{section.link.description}</p>
+                        </div>
+                        <svg
+                          className="w-5 h-5 text-coral flex-shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </Link>
+                    )}
 
                     {section.groups && (
                       <div className="mt-8 space-y-8">

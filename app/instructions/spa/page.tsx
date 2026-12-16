@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Header, Footer, Hero, Section, HotTubGuide } from '@/components';
+import { Header, Footer, Hero, Section, HotTubGuide, YouTubeEmbed } from '@/components';
 
 export const metadata: Metadata = {
   title: 'Hot Tub / Spa Instructions | Sunrise Summit',
@@ -26,6 +26,12 @@ export default function SpaPage() {
 
         <Section variant="cream">
           <div className="max-w-4xl mx-auto">
+            <div className="mb-8">
+              <p className="text-navy font-semibold mb-3">
+                Watch the video below to learn how to use the spa.
+              </p>
+              <YouTubeEmbed videoId="AWQwkN7sxYE" title="Hot Tub / Spa instructions" />
+            </div>
             <HotTubGuide />
           </div>
         </Section>
