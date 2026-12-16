@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Header, Footer, Hero, Section, WiFiQRCode } from '@/components';
+import { Header, Footer, Hero, Section, WiFiQRCode, YouTubeEmbed } from '@/components';
 
 export const metadata: Metadata = {
   title: 'House Guide | Sunrise Summit',
@@ -19,6 +19,7 @@ interface GuideSection {
   title: string;
   instructions: string[];
   tips?: string;
+  videoId?: string;
   listStyle?: 'numbered' | 'bullets';
   groups?: { heading: string; intro?: string; steps: string[] }[];
 }
@@ -96,6 +97,7 @@ const guideSections: GuideSection[] = [
       },
     ],
     tips: 'If the remote stops responding, try fresh batteries in both the remote and the receiver box, then contact us. If the pilot will not light, the main flame lights then goes out, or the flame looks weak or yellow, turn it off, open a window, and contact us. The fireplace has a safety sensor that shuts it off when the room is low on fresh air.',
+    videoId: 'Jb-ZbBCbgvY',
   },
   {
     id: 'thermostat',
@@ -260,6 +262,15 @@ export default function HouseGuidePage() {
                         );
                       })}
                     </ul>
+
+                    {section.videoId && (
+                      <div className="mt-6">
+                        <YouTubeEmbed
+                          videoId={section.videoId}
+                          title={`${section.title} instructions`}
+                        />
+                      </div>
+                    )}
 
                     {section.groups && (
                       <div className="mt-8 space-y-8">
